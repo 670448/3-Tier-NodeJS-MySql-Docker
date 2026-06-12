@@ -1,8 +1,9 @@
 version: '3'
 services:
   mysql:
-    image: mysql:5.7
+    image: mysql:8.0
     container_name: mysql
+    command: --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_ROOT_PASSWORD: password   # Root user password for MySQL
       MYSQL_DATABASE: test_db         # Default database to create
@@ -28,7 +29,7 @@ services:
       DB_NAME: test_db               # Database to connect to
       PORT: 5000                     # Port the app will listen on
     ports:
-      - "5000:5000"                  # Expose app on port 5000
+      - "8080:5000"                  # Expose app on port 5000
     depends_on:
       mysql:
         condition: service_healthy   # Wait for MySQL to be healthy before starting the app
